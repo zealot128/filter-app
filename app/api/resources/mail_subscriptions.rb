@@ -13,11 +13,10 @@ class Resources::MailSubscriptions < Grape::API
         new_params = JSON.parse(r)
         params.merge!(new_params)
         params.delete(:signed_request)
-      elsif !params[:api_key] || !(
-        [
-          Rails.application.credentials.secret_api_key,
-          Rails.application.credentials.api_cors_key
-        ].compact.include?(params[:api_key]))
+      elsif !params[:api_key] || ![
+        Rails.application.credentials.secret_api_key,
+        Rails.application.credentials.api_cors_key
+      ].compact.include?(params[:api_key])
         error!({ message: 'missing/wrong api key' }, 403)
       end
     end
@@ -40,23 +39,8 @@ class Resources::MailSubscriptions < Grape::API
       end
     end
 
-    params do
-      requires :email, type: String
-    end
     post '/' do
-      ms = MailSubscription.new(params.slice('first_name', 'email', 'last_name', 'gender', 'academic_title', 'company', 'position', 'interval',
-'limit'))
-      if params[:categories]
-        ms.categories = Category.where('name ilike any (array[:s]) or slug ilike any (array[:s])', s: params[:categories]).pluck(:id)
-      end
-      ms.categories = Category.pluck(:id) if ms.categories.blank?
-
-      if ms.save
-        SubscriptionMailer.confirmation_mail(ms).deliver_now
-        { mail_subscription: ms.as_json }
-      else
-        error!({ message: "Validation Errors", errors: ms.errors.as_json }, 422)
-      end
+      error!({ message: "Der Newsletter wurde eingestellt" }, 410)
     end
   end
 end

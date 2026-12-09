@@ -18,6 +18,14 @@ class SubscriptionMailer < ApplicationMailer
     mail to: subscription.full_email, subject:, from:, bcc: bccs
   end
 
+  def farewell_mail(subscription)
+    @subscription = subscription
+    @preview = 'Ihre HR-News gibt es ab jetzt im HR-Newsroom des Empfehlungsbundes'
+    mail to: subscription.full_email,
+         subject: 'HRfilter.de wird eingestellt – Ihre HR-News ab jetzt im Empfehlungsbund-Newsroom',
+         from: alternate_from
+  end
+
   private
 
   def bccs

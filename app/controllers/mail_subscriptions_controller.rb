@@ -1,5 +1,10 @@
 class MailSubscriptionsController < ApplicationController
   invisible_captcha only: [:create, :update] unless Rails.env.test?
+  before_action :newsletter_closed, only: [:index, :embed, :create, :confirm]
+
+  def newsletter_closed
+    render :closed, status: (request.get? ? :ok : :gone), layout: action_name == 'embed' ? 'embed' : true
+  end
 
   def index
     @email = params.require("mail_subscription").permit("email")[:email] if !params["mail_subscription"].nil?

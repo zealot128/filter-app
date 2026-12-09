@@ -6,37 +6,15 @@ describe 'MailSubscriptionsController' do
     expect(response).to be_successful
   end
 
-  specify 'Anlegen' do
-    VCR.use_cassette 'events' do
-      get '/newsletter'
-      assert(response.successful?)
-      c = Category.create!(name: 'Recruiting', keywords: 'Headhunter')
+  specify 'Anlegen ist eingestellt' do
+    get '/newsletter'
+    expect(response).to be_successful
+    expect(response.body).to include 'HR-Newsroom'
 
-      post '/newsletter', params: {
-        mail_subscription: {
-          first_name: 'Stefan',
-          last_name: 'Wienert',
-          email: 'stwienert@gmail.com',
-          interval: 'weekly',
-          limit: 50,
-          categories: [c.id],
-          privacy: 1
-        }
-      }
-
-      expect(response.redirect?).to be == true
-      expect(ActionMailer::Base.deliveries.count).to be == 1
-      body = ActionMailer::Base.deliveries.first.html_part.body.to_s
-      url = Nokogiri::HTML.fragment(body).at('a')['href']
-
-      get URI.parse(url).path
-      assert(response.successful?)
-
-      MailSubscription.first.tap do |s|
-        expect(s.email).to be == 'stwienert@gmail.com'
-        expect(s.status).to be == 'confirmed'
-      end
-    end
+    post '/newsletter', params: { mail_subscription: { email: 'stwienert@gmail.com', privacy: 1 } }
+    expect(response).to have_http_status(:gone)
+    expect(MailSubscription.count).to eq(0)
+    expect(ActionMailer::Base.deliveries.count).to eq(0)
   end
 
   describe 'Versenden' do

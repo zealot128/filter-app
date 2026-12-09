@@ -1,0 +1,34 @@
+- newsroom_url = 'https://login.empfehlungsbund.de/next/newsroom'
+
+mj-section(background-color="#fff")
+  mj-column
+    mj-text
+      p = @subscription.salutation + ','
+      p
+        | vielen Dank, dass Sie dem Newsletter von HRfilter.de so lange treu geblieben sind.
+          Mit dieser letzten E-Mail verabschieden wir uns: HRfilter.de wird eingestellt, der Newsletter wird nicht mehr verschickt.
+      p
+        | Die HR-News gehen aber weiter, und zwar besser als bisher: im
+        b<> HR-Newsroom des Empfehlungsbundes.
+        | Dort finden Sie eine neue, sorgfältiger ausgewählte Auswahl an Nachrichten aus valideren Quellen:
+          Gesetze, Urteile und Studien für Personalverantwortliche, jede Woche mit einer kompakten Zusammenfassung statt einer reinen Linkliste.
+    mj-image(src=image_url('hrfilter/newsroom-mail.png') href=newsroom_url alt='Der HR-Newsroom des Empfehlungsbundes' border="1px solid #e0e0e0" border-radius="6px")
+    mj-text
+      h3(style="color: #3498BD") So geht es weiter
+      ul
+        li Der Newsroom steht Mitgliedern des Empfehlungsbundes zur Verfügung. Ein kostenfreier Account genügt.
+        li Nach dem Login finden Sie die News in Ihrem Profil und im Newsroom.
+        li Im Newsroom können Sie die News auch wieder per E-Mail abonnieren.
+    mj-button(href=newsroom_url background-color="#3498BD" color="#fff")
+      | Zum HR-Newsroom
+    mj-text
+      h3(style="color: #3498BD") Mitgliedschaft im Empfehlungsbund
+      p
+        | Die Mitgliedschaft im Empfehlungsbund gibt es in verschiedenen Stufen, vom kostenfreien Account bis zum Select Partner.
+          Für den HR-Newsroom reicht der kostenfreie Zugang völlig aus.
+      p
+        | Ihr Abonnement bei HRfilter.de endet mit dieser E-Mail automatisch, Sie müssen nichts weiter tun.
+      p
+        | Herzliche Grüße
+        br
+        | Ihr Team von HRfilter.de und dem Empfehlungsbund

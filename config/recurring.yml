@@ -30,21 +30,23 @@ production:
   ahoy_visit_cronjob:
     schedule: 'every week'
     command: 'Ahoy::Visit.cronjob'
-  newsletter_mailing:
-    schedule: 'every monday at 9am'
-    command: 'Newsletter::Mailing.cronjob'
-  newsletter_inactivity:
-    schedule: 'every day at 9am'
-    command: 'Newsletter::Inactivity.cronjob'
+  # Newsletter eingestellt (2026-12, Abschiedsmail one-timers/202612-abschiedsmail.rb)
+  # newsletter_mailing:
+  #   schedule: 'every monday at 9am'
+  #   command: 'Newsletter::Mailing.cronjob'
+  # newsletter_inactivity:
+  #   schedule: 'every day at 9am'
+  #   command: 'Newsletter::Inactivity.cronjob'
   click_synchronization:
     schedule: 'every day at 4:12'
     command: 'ClicksSynchronization.run'
   sitemap_refresh:
     schedule: 'every day at 5am'
     command: 'SitemapGenerator::Interpreter.run'
-  weekly_summary_generation:
-    schedule: 'every sunday at 8pm'
-    command: 'WeeklySummary.generate_for_week'
+  # OpenAI-Key geleakt und widerrufen
+  # weekly_summary_generation:
+  #   schedule: 'every sunday at 8pm'
+  #   command: 'WeeklySummary.generate_for_week'
   clear_solid_queue_finished_jobs:
     schedule: 'every hour at minute 12'
     command: 'SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)'
